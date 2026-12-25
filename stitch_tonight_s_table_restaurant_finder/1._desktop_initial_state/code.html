@@ -1,0 +1,237 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tonight&#39;s Table — Initial State</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E23744',
+        'on-primary': '#0D0D0D',
+        'primary-hover': '#FF4D5A',
+        'surface': '#0B0D10',
+        'on-surface': '#F4F1EA',
+        'surface-container-low': '#14181F',
+        'surface-container': '#1B212B',
+        'surface-container-high': '#232A36',
+        'on-surface-variant': '#A8B0BD',
+        'outline': '#495464',
+        'outline-variant': '#2A3340',
+        'warning': '#2A2114',
+        'on-warning': '#F0C27A',
+        'error': '#2A1518',
+        'on-error': '#FF8A93',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        '4xl': '48px',
+      },
+      fontFamily: {
+        'display': ['"Alata"', 'sans-serif'],
+        'headline': ['"Alata"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '400' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'interactive': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'interactive': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'interactive': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Alata&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-surface text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Top bar -->
+    <header class="border-b border-outline-variant bg-surface">
+      <div class="mx-auto w-full px-2xl py-lg flex items-baseline justify-between" style="max-width: 1200px;">
+        <div class="flex items-baseline gap-md">
+          <span class="font-display text-headline-md text-on-surface" data-design-text-token="headline-md">Tonight’s Table</span>
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Restaurant finder</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="relative overflow-hidden border-b border-outline-variant bg-surface-container-low" style="background-image: radial-gradient(ellipse 65% 80% at 25% 0%, rgba(226, 55, 68, 0.09), transparent 70%); box-shadow: inset 0 1px 0 0 rgba(244, 241, 234, 0.06), inset 0 -24px 48px -24px rgba(11, 13, 16, 0.7);">
+      <div class="mx-auto w-full px-2xl py-3xl" style="max-width: 1200px;">
+        <div class="flex flex-col gap-sm max-w-prose">
+          <p class="font-label text-label-md text-primary-hover" data-design-text-token="label-md">AI restaurant recommendations</p>
+          <h1 class="font-display text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Find a place that fits tonight</h1>
+          <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+            Choose a city, budget, cuisine, and rating floor. Notes such as quick service or family-friendly shape the ranking.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main two-column workspace -->
+    <main class="flex-1 mx-auto w-full px-2xl py-3xl" style="max-width: 1200px;">
+      <div class="grid gap-2xl items-start" style="grid-template-columns: 360px minmax(0, 1fr);">
+        <!-- Left column: Sticky Preferences panel -->
+        <aside class="sticky top-2xl bg-surface-container-low border border-outline-variant rounded-xl p-2xl flex flex-col gap-xl" aria-label="Preferences">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Preferences</h2>
+
+          <form class="flex flex-col gap-lg" onsubmit="return false;">
+            <!-- Location -->
+            <label class="flex flex-col gap-sm" data-component-id="select-native" data-component-type="select" data-component-variant="native">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Location <span class="text-primary" aria-hidden="true">*</span></span>
+              <select required class="w-full rounded-md bg-surface-container border border-outline-variant text-on-surface font-body text-body-md px-lg py-md transition-colors duration-interactive ease-interactive hover:border-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                <option value="bengaluru" selected>Bengaluru</option>
+                <option value="chennai">Chennai</option>
+                <option value="delhi">Delhi</option>
+                <option value="hyderabad">Hyderabad</option>
+                <option value="kolkata">Kolkata</option>
+                <option value="mumbai">Mumbai</option>
+                <option value="pune">Pune</option>
+              </select>
+            </label>
+
+            <!-- Budget -->
+            <label class="flex flex-col gap-sm" data-component-id="select-native" data-component-type="select" data-component-variant="native">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Budget</span>
+              <select class="w-full rounded-md bg-surface-container border border-outline-variant text-on-surface font-body text-body-md px-lg py-md transition-colors duration-interactive ease-interactive hover:border-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                <option value="any" selected>Any</option>
+                <option value="low">Low</option>
+                <option value="medium">Medium</option>
+                <option value="high">High</option>
+              </select>
+            </label>
+
+            <!-- Cuisine -->
+            <label class="flex flex-col gap-sm" data-component-id="select-native" data-component-type="select" data-component-variant="native">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Cuisine</span>
+              <select class="w-full rounded-md bg-surface-container border border-outline-variant text-on-surface font-body text-body-md px-lg py-md transition-colors duration-interactive ease-interactive hover:border-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary">
+                <option value="any" selected>Any</option>
+                <option value="arabian">Arabian</option>
+                <option value="biryani">Biryani</option>
+                <option value="chinese">Chinese</option>
+                <option value="continental">Continental</option>
+                <option value="desserts">Desserts</option>
+                <option value="fast-food">Fast Food</option>
+                <option value="italian">Italian</option>
+                <option value="north-indian">North Indian</option>
+                <option value="south-indian">South Indian</option>
+              </select>
+            </label>
+
+            <!-- Minimum rating -->
+            <label class="flex flex-col gap-sm" data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous">
+              <div class="flex items-center justify-between gap-md">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Minimum rating</span>
+                <span id="rating-readout" class="inline-flex items-center px-sm py-xs rounded-sm bg-surface-container border border-outline-variant font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">3.5</span>
+              </div>
+              <input id="rating-slider" type="range" min="0.0" max="5.0" value="3.5" step="0.1" class="w-full h-2 rounded-full bg-surface-container accent-primary cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low">
+              <div class="flex items-center justify-between font-label text-label-sm text-on-surface-variant tabular-nums">
+                <span data-design-text-token="label-sm">0.0</span>
+                <span data-design-text-token="label-sm">5.0</span>
+              </div>
+            </label>
+
+            <!-- Additional preferences -->
+            <div class="flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <label for="notes-input" class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Additional preferences</label>
+                <span id="notes-remaining" class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">500 left</span>
+              </div>
+              <textarea id="notes-input" rows="4" maxlength="500" placeholder="Family-friendly, quick service, vegetarian dishes…" class="w-full rounded-md bg-surface-container border border-outline-variant text-on-surface placeholder:text-on-surface-variant font-body text-body-md px-lg py-md transition-colors duration-interactive ease-interactive hover:border-outline focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary resize-y"></textarea>
+              <p class="font-label text-label-sm text-on-surface-variant text-pretty" data-design-text-token="label-sm">
+                Notes change ranking. They never override city, budget, cuisine, or rating.
+              </p>
+            </div>
+
+            <!-- Submit button -->
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-sm px-xl py-md rounded-md bg-primary text-on-primary font-label text-label-lg transition-colors duration-interactive ease-interactive hover:bg-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-surface-container-low">
+              <span data-design-text-token="label-lg">Get recommendations</span>
+            </button>
+          </form>
+        </aside>
+
+        <!-- Right column: Recommendations panel -->
+        <section class="bg-surface-container-low border border-outline-variant rounded-xl p-2xl flex flex-col gap-xl min-w-0" aria-label="Recommendations">
+          <div class="flex items-center justify-between gap-md border-b border-outline-variant pb-lg">
+            <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Recommendations</h2>
+          </div>
+
+          <div class="py-4xl px-2xl flex flex-col items-center justify-center text-center gap-md rounded-lg border border-dashed border-outline-variant bg-surface">
+            <span class="material-symbols-outlined text-headline-lg text-on-surface-variant" aria-hidden="true">restaurant</span>
+            <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+              Submit the form to see ranked restaurants.
+            </p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var slider = document.getElementById('rating-slider');
+      var readout = document.getElementById('rating-readout');
+      if (slider && readout) {
+        slider.addEventListener('input', function () {
+          readout.textContent = Number(slider.value).toFixed(1);
+        });
+      }
+      var notes = document.getElementById('notes-input');
+      var rem = document.getElementById('notes-remaining');
+      if (notes && rem) {
+        notes.addEventListener('input', function () {
+          rem.textContent = (500 - notes.value.length) + ' left';
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
